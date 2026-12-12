@@ -1,5 +1,5 @@
 # simulated-help-desk-tickets
-Ten text-based Level I Help Desk simulations covering desktop hardware, peripherals, Windows 11, Ubuntu Linux, macOS, network troubleshooting, incident prioritization, Tier 2 escalation, end-user verification, and professional ticket documentation.
+Fifteen text-based Level I Help Desk simulations covering desktop hardware, peripherals, Windows 11, Ubuntu Linux, macOS, Active Directory, Group Policy, access management, DNS, VPN connectivity, network troubleshooting, incident prioritization, Tier 2 escalation, end-user verification, and professional ticket documentation.
 
 ## Day 1 — Desktop Hardware and Peripherals
 
@@ -137,3 +137,164 @@ December 10, 2026 | Simulated Level I Help Desk training, not actual employment 
 - Incident management and problem management
 - Incident prioritization and Tier 2 escalation
 - End-user verification and professional documentation
+
+
+---
+
+## Day 3 — Active Directory, Group Policy, Access Management and VPN
+
+December 11, 2026 | Text-based Level I Help Desk simulations. All employees, incidents, and troubleshooting results are fictional training scenarios, not actual employment experience.
+
+### HD-011 — Active Directory Account Lockout
+
+- **Employee:** Jessica Miller
+- **Department:** Human Resources
+- **Operating System:** Windows 11 / iOS
+- **Issue:** Employee was unable to log in to her company computer after changing her password the previous day.
+- **Root Cause:** Active Directory account lockout. Outdated credentials on the company smartphone were a suspected contributing factor, but the underlying cause was not confirmed.
+- **Resolution:**
+  - Verified employee identity through the approved company procedure.
+  - Temporarily disconnected the company smartphone from the network to prevent additional authentication attempts.
+  - Located the employee account in Active Directory Users and Computers (ADUC).
+  - Unlocked the account without resetting the password.
+  - Guided the employee through signing in with her current password.
+  - Reconnected the smartphone and updated Outlook authentication.
+- **Verification:** Employee successfully logged in to Windows, accessed orientation documents, and verified Outlook email functionality on the smartphone. No further account lockout occurred during testing.
+- **Status:** Closed — Resolved.
+
+---
+
+### HD-012 — Password Reset and Identity Verification
+
+- **Employee:** David Thompson
+- **Department:** Finance
+- **Operating System:** Windows 11
+- **Issue:** Employee forgot his password after returning from vacation and could not access his company computer.
+- **Root Cause:** Forgotten password. The employee's company smartphone was unavailable for the standard identity verification procedure.
+- **Resolution:**
+  - Declined the request to send a temporary password to a personal Gmail account.
+  - Independently contacted the employee's manager through the approved company directory.
+  - Completed the authorized alternative identity verification procedure.
+  - Located the employee account in ADUC.
+  - Reset the password using a unique, strong temporary password.
+  - Enabled "User must change password at next logon."
+  - Delivered the temporary password through the approved secure procedure.
+  - Guided the employee through creating a new permanent password without requesting disclosure of that password.
+- **Verification:** Employee successfully logged in to Windows, accessed Outlook and the Finance shared drive, and opened, edited, and saved the required Excel report.
+- **Status:** Closed — Resolved.
+
+---
+
+### HD-013 — Group Policy Troubleshooting
+
+- **Employee:** Linda Anderson
+- **Department:** Accounting
+- **Operating System:** Windows 11
+- **Issue:** Employee's replacement computer was missing the accounting application desktop shortcut available to other department employees.
+- **Root Cause:** The Accounting Application Policy was missing from the user's applied Group Policies. The underlying reason for the missing policy was not confirmed.
+- **Resolution:**
+  - Verified employee identity.
+  - Confirmed Windows login, email, and internet functionality.
+  - Ran `gpresult /r` to review applied Group Policies.
+  - Identified the missing Accounting Application Policy.
+  - Ran `gpupdate /force` to refresh computer and user policies.
+  - Confirmed successful policy updates.
+  - Asked the employee to save her work and restart the computer.
+  - Ran `gpresult /r` again to verify the Accounting Application Policy was applied.
+- **Verification:** The accounting application shortcut appeared. Employee successfully opened the application, accessed monthly reports, entered information, and saved her work.
+- **Status:** Closed — Resolved.
+
+---
+
+### HD-014 — Shared Folder Access Permissions
+
+- **Employee:** Amanda Wilson
+- **Department:** Human Resources
+- **Operating System:** Windows 11
+- **Issue:** Employee transferred from Marketing to Human Resources but could not access the HR shared folder and retained access to the former department's folder.
+- **Root Cause:** Active Directory security group memberships had not been updated following the department transfer.
+- **Resolution:**
+  - Verified employee identity.
+  - Ran `whoami /groups` to investigate current security group memberships.
+  - Independently contacted the authorized HR resource owner.
+  - Confirmed approved access request AR-2026-014.
+  - Opened ADUC using `dsa.msc`.
+  - Added the employee to HR_Users and HR_Share_RO.
+  - Removed Marketing_Users and Marketing_Share_RW.
+  - Retained the standard Domain Users membership.
+  - Applied the principle of least privilege by granting only authorized read-only access.
+  - Guided the employee through restarting and signing in again to obtain a refreshed access token.
+  - Ran `whoami /groups` to verify the updated group memberships.
+- **Verification:** Employee successfully accessed the HR shared folder and opened an authorized test document. Modification was denied as expected for read-only access. Access to the former Marketing shared folder was denied.
+- **Status:** Closed — Resolved.
+
+---
+
+### HD-015 — VPN Connectivity Troubleshooting
+
+- **Employee:** Michael Roberts
+- **Department:** Finance
+- **Operating System:** Windows 11
+- **Work Environment:** Remote — Company-issued laptop
+- **Issue:** Employee could not connect to the company VPN from his home network, preventing access to the internal Finance application.
+- **Root Cause:** DNS resolution failure through the home router's configured DNS service prevented resolution of the VPN server hostname. The underlying reason for the DNS failure was not confirmed.
+- **Resolution:**
+  - Verified employee identity through the approved company procedure.
+  - Provided a temporary workaround using a company-issued smartphone to attend the scheduled meeting.
+  - Confirmed the company VPN profile was present.
+  - Verified public IP connectivity using `ping 8.8.8.8`.
+  - Ran `nslookup vpn.company.example` and identified a DNS request timeout.
+  - Ran `ipconfig /all` to investigate IP, DHCP, gateway, and DNS configurations.
+  - Ran `ipconfig /flushdns` to clear the local DNS resolver cache.
+  - Ran `ping 192.168.1.1` to verify default gateway connectivity.
+  - Repeated the VPN hostname lookup and ran `nslookup www.microsoft.com`, confirming continued DNS resolution failures.
+  - Obtained employee permission to restart the home router.
+  - Guided the employee through safely power-cycling the router without resetting its configuration.
+  - Confirmed the laptop reconnected to Wi-Fi.
+  - Verified successful DNS resolution for both hostnames.
+  - Reconnected to the company VPN and guided the employee to complete MFA authentication independently.
+- **Verification:** DNS resolution was restored, VPN connection was established, and the employee successfully accessed the internal Finance application. Employee confirmed the ability to open, edit, and save the required report and successfully attended the scheduled meeting using the company smartphone.
+- **Status:** Closed — Resolved.
+
+---
+
+### Day 3 — Command-Line Reference
+
+| Command | Purpose |
+| --- | --- |
+| `dsa.msc` | Open Active Directory Users and Computers |
+| `gpmc.msc` | Open Group Policy Management Console |
+| `gpresult /r` | Display a summary of applied Group Policies |
+| `gpupdate /force` | Force a Group Policy refresh |
+| `gpresult /h report.html` | Generate a detailed HTML Group Policy report |
+| `whoami` | Display the current user identity |
+| `whoami /groups` | Display security groups in the current access token |
+| `hostname` | Display the computer name |
+| `ipconfig /all` | Display detailed network configuration |
+| `ipconfig /flushdns` | Clear the local DNS resolver cache |
+| `ping 8.8.8.8` | Test public IP connectivity |
+| `ping 192.168.1.1` | Test connectivity to the scenario's default gateway |
+| `nslookup www.microsoft.com` | Test public hostname resolution |
+| `nslookup vpn.company.example` | Test VPN hostname resolution in the fictional scenario |
+
+---
+
+### Day 3 — Skills Demonstrated
+
+- Active Directory account management
+- Account unlocking and secure password resets
+- Employee identity verification
+- Group Policy troubleshooting
+- Identity and Access Management (IAM)
+- Role-Based Access Control (RBAC)
+- Least privilege and authorized access management
+- Department transfer and access revocation
+- Windows access token verification
+- Windows command-line diagnostics
+- TCP/IP, DHCP, and DNS troubleshooting
+- VPN connectivity troubleshooting
+- Secure multifactor authentication (MFA)
+- Business continuity and temporary workarounds
+- Confirmed findings versus suspected underlying causes
+- End-user verification and professional ticket documentation
+- Customer service and effective communication
