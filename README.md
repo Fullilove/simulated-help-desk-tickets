@@ -1,9 +1,9 @@
 # simulated-help-desk-tickets
-Thirty text-based Level I Help Desk simulations covering desktop hardware, peripherals, Windows 11, Ubuntu Linux, macOS, Active Directory, Group Policy, access management, DNS, VPN connectivity, network troubleshooting, incident prioritization, Tier 2 escalation, end-user verification, and professional ticket documentation.
+Thirty-five text-based Level I Help Desk simulations covering desktop hardware, peripherals, Windows 11, Ubuntu Linux, macOS, Active Directory, Group Policy, access management, DNS, VPN connectivity, network troubleshooting, incident prioritization, Tier 2 escalation, end-user verification, and professional ticket documentation.
 
 ## Help Desk Training Portfolio
 
-**Progress: 30 of 50 simulated tickets completed (60%)**
+**Progress: 35 of 50 simulated tickets completed (70%)**
 
 All tickets are fictional, coached training exercises designed to develop Level I IT Support skills. They do not represent actual employment or production incidents.
 
@@ -15,7 +15,7 @@ All tickets are fictional, coached training exercises designed to develop Level 
 | Day 4 | HD-016 to HD-020 | [View Day 4](Help-Desk-Day-4-HD-016-to-HD-020.md) |
 | Day 5 | HD-021 to HD-025 | [View Day 5](Help-Desk-Day-5-HD-021-to-HD-025.md) |
 | Day 6 | HD-026 to HD-030 | [View Day 6](Help-Desk-Day-6-HD-026-to-HD-030.md) |
-
+| Day 7 | HD-031 to HD-035 | [View Day 7](Help-Desk-Day-7-HD-031-to-HD-035.md) |
 ---
 
 ## Day 1 — Desktop Hardware and Peripherals
